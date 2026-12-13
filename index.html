@@ -29,7 +29,7 @@ html,body{min-height:100%}
 .tag{margin:0;font-size:18px;max-width:34ch;color:var(--muted)}
 .homecoins{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
 .homecoins .coins{margin-left:0}
-.bigbtns{display:flex;flex-direction:column;gap:12px;max-width:340px}
+.bigbtns{display:flex;flex-direction:column;gap:12px;max-width:420px}
 .big{font:400 26px/1 var(--font-d);padding:18px 22px;border-radius:18px;border:4px solid #0B0C10;background:#FFFFFF;color:#0B0C10;cursor:pointer;box-shadow:0 6px 0 #0B0C10;transition:transform .1s,box-shadow .1s}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #0B0C10}
 .big.go{background:#FFD23F}
@@ -38,6 +38,30 @@ html,body{min-height:100%}
  #game canvas,#game .dot,#game .slot,#game .bubble,#game .sizes i{transition:filter 1.4s ease}
 #game.gray canvas,#game.gray .dot,#game.gray .slot,#game.gray .bubble{filter:grayscale(1)}
 .big.shopbtn{background:#FFC2DD}
+.big.cfgbtn{background:#B8E3FF;display:flex;align-items:center;gap:14px;text-align:left;font-size:30px;padding:20px 22px}
+.big.cfgbtn .gear{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FFFFFF;border:3px solid #0B0C10;font-size:30px;line-height:1}
+.big.cfgbtn .gear svg{width:32px;height:32px}
+.big.cfgbtn small{margin-top:4px}
+.modecar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;max-width:420px}
+.modecar .arrow{width:58px;height:58px;border-radius:50%;border:4px solid #0B0C10;background:#FFFFFF;color:#0B0C10;font:700 34px/1 var(--font-b);cursor:pointer;box-shadow:0 5px 0 #0B0C10;display:grid;place-items:center;padding:0 0 4px;transition:transform .1s,box-shadow .1s}
+.modecar .arrow:active{transform:translateY(4px);box-shadow:0 1px 0 #0B0C10}
+.modecar .arrow:focus-visible,.modecar .mcard:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mcard{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px 12px;border-radius:20px;border:4px solid #0B0C10;color:#0B0C10;background:var(--mc,#FFE48A);min-height:150px;justify-content:center;touch-action:pan-y;user-select:none}
+.mcard .micon{font-size:40px;line-height:1}
+.mcard .mname{font:400 26px/1.05 var(--font-d)}
+.mcard .mdesc{font:500 14px/1.25 var(--font-b);color:#3A3D48;max-width:26ch}
+.mcard .mdots{display:flex;gap:6px;margin-top:6px}
+.mcard .mdots i{width:9px;height:9px;border-radius:50%;border:2px solid #0B0C10;background:transparent}
+.mcard .mdots i.on{background:#0B0C10}
+.mcard.slide-l{animation:slideL .25s ease-out}.mcard.slide-r{animation:slideR .25s ease-out}
+@keyframes slideL{from{transform:translateX(30px);opacity:.3}}@keyframes slideR{from{transform:translateX(-30px);opacity:.3}}
+.modecar.big3 .mcard{min-height:170px}
+.cfg .cfghead h2.cfgtitle{display:flex;align-items:center;gap:10px;font-size:36px}
+.cfgtitle .gear{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#B8E3FF;border:3px solid #0B0C10;color:#0B0C10}
+.cfgtitle .gear svg{width:28px;height:28px}
+.opt.modeopt{border:3px solid var(--fg);padding:16px}
+.opt.modeopt .modecar{width:100%;margin:0 auto}
+.opt.modeopt .olbl{font-size:14px;color:var(--fg)}
 .cfghead .coins{margin-left:auto}
 .shoptabs{display:flex;flex-wrap:wrap;gap:6px}
 .shoptabs button{font:600 15px var(--font-b);color:var(--fg);background:var(--surface);border:2.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
@@ -312,10 +336,11 @@ canvas{display:block;-webkit-user-select:none;user-select:none;width:100%;aspect
     <p class="tag">Arma el paisaje y vuelve a pintarlo con los colores que tú mezcles.</p>
     <div class="homecoins"><span class="coins"><i aria-hidden="true">$</i><b class="coinN">0</b></span><span id="homeInfo"></span></div>
     <div class="bigbtns">
+      <div class="modecar" id="homeCar" role="group" aria-label="Modo de juego"></div>
       <button class="big go" id="play">Jugar<small id="playSub"></small></button>
+      <button class="big cfgbtn" id="openCfg"><span class="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1l-.4-2.7h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span><span>Configurar<small>Modo, dificultad, dibujo, música y más</small></span></button>
       <button class="big savedbtn" id="openSaved">Biblioteca</button>
       <button class="big shopbtn" id="openShop">Tienda</button>
-      <button class="big" id="openCfg">Configurar</button>
     </div>
   </section>
 
@@ -335,14 +360,8 @@ canvas{display:block;-webkit-user-select:none;user-select:none;width:100%;aspect
   </section>
 
   <section id="cfg" class="cfg" hidden>
-    <div class="cfghead"><button class="chip" id="cfgExit">‹ Salir</button><h2>Configurar</h2></div>
-    <div class="opt"><span class="olbl">Modo de juego</span><div class="seg" data-key="mode">
-      <button data-v="puzzle">Rompecabezas<small>Arma el paisaje y píntalo</small></button>
-      <button data-v="creative">Creativo<small>Dibuja libre, una IA lo califica</small></button>
-      <button data-v="pixel">Pixel<small>Cuadritos con número</small></button>
-      <button data-v="nocolor">Sin color<small>Pinta en blanco y negro y descubre</small></button>
-      <button data-v="anim">Animación<small>Dibuja fotogramas y reprodúcelos</small></button>
-      <button data-v="friends">Amigable<small>Dos jugadores en el mismo dispositivo</small></button></div></div>
+    <div class="cfghead"><button class="chip" id="cfgExit">‹ Salir</button><h2 class="cfgtitle"><span class="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1l-.4-2.7h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span>Configurar</h2></div>
+    <div class="opt modeopt"><span class="olbl">Modo de juego · usa las flechas</span><div class="modecar big3" id="cfgCar" role="group" aria-label="Modo de juego"></div></div>
     <div class="opt"><span class="olbl">Sonido</span><div class="seg" data-key="sound"><button data-v="on">Activado</button><button data-v="off">Desactivado</button></div></div>
     <div class="opt"><span class="olbl">Música relajante</span><div class="seg" data-key="music"><button data-v="on">Activada</button><button data-v="off">Desactivada</button></div>
       <span class="olbl" id="trackLbl">Elige la música</span><div class="seg" data-key="track" id="trackSeg"></div><p class="shopmsg" id="trackMsg" aria-live="polite"></p></div>
@@ -1647,8 +1666,7 @@ function getSampler(){
 let aiOK=null;
 getSampler().then(async sp=>{let ok=false;if(sp){const lim=await sp.limits().catch(()=>null);ok=!!(lim&&lim.images)}aiOK=ok;applyAIText()});
 function applyAIText(){
-  const c=document.querySelector('#cfg [data-v="creative"] small');
-  if(c)c.textContent=aiOK===false?'Dibuja libre y gana monedas':'Dibuja libre, una IA lo califica';
+  renderCars();
   if(aiOK===false)$('finishNoAI').hidden=true;
 }
 function localBeauty(cnv){
@@ -2711,14 +2729,52 @@ function saveCfg(){try{localStorage.setItem('cr-cfg',JSON.stringify(CFG))}catch(
 function show(view){
   if(view!=='game'){stopPlay();gradeRound++;if(gradeCtl){gradeCtl.abort();gradeCtl=null}}if(view!=='saved')stopGalleryAnims();
   $('saved').hidden=view!=='saved';$('home').hidden=view!=='home';$('cfg').hidden=view!=='cfg';$('game').hidden=view!=='game';$('shop').hidden=view!=='shop';
-  if(view==='home'){
-    const M={puzzle:'Rompecabezas',creative:'Modo creativo',pixel:'Modo pixel',nocolor:'Modo sin color',anim:'Modo animación',friends:'Modo amigable'};
-    $('homeInfo').textContent=(['creative','nocolor','anim','friends'].includes(CFG.mode)?'':`${DIFF[CFG.diff]} · `)+`${(savedPal||palette).length} colores`;
-    $('playSub').textContent=M[CFG.mode]||'Rompecabezas';
-  }
+  if(view==='home')renderHome();
   scrollTo(0,0);
 }
+function renderHome(){
+  const M={puzzle:'Rompecabezas',creative:'Modo creativo',pixel:'Modo pixel',nocolor:'Modo sin color',anim:'Modo animación',friends:'Modo amigable'};
+  $('homeInfo').textContent=(['creative','nocolor','anim','friends'].includes(CFG.mode)?'':`${DIFF[CFG.diff]} · `)+`${(savedPal||palette).length} colores`;
+  $('playSub').textContent=M[CFG.mode]||'Rompecabezas';
+  renderCars();
+}
+/* selector de modo con flechas */
+const MODES=[
+  {v:'puzzle',name:'Rompecabezas',icon:'🧩',c:'#FFE48A',d:'Arma el paisaje y píntalo'},
+  {v:'creative',name:'Creativo',icon:'🎨',c:'#FFC2DD',d:()=>aiOK===false?'Dibuja libre y gana monedas':'Dibuja libre, una IA lo califica'},
+  {v:'pixel',name:'Pixel',icon:'🟦',c:'#B8E3FF',d:'Cuadritos con número'},
+  {v:'nocolor',name:'Sin color',icon:'⚫',c:'#E2E4EA',d:'Pinta en blanco y negro y descubre'},
+  {v:'anim',name:'Animación',icon:'🎬',c:'#E3D2FF',d:'Dibuja fotogramas y reprodúcelos'},
+  {v:'friends',name:'Amigable',icon:'👫',c:'#C9F2C2',d:'Dos jugadores en el mismo dispositivo'}];
+function modeIdx(){const i=MODES.findIndex(m=>m.v===CFG.mode);return i<0?0:i}
+function buildCar(el){
+  el.innerHTML='<button class="arrow" data-d="-1" aria-label="Modo anterior">‹</button><div class="mcard" tabindex="0" aria-live="polite"><span class="micon" aria-hidden="true"></span><b class="mname"></b><small class="mdesc"></small><span class="mdots" aria-hidden="true"></span></div><button class="arrow" data-d="1" aria-label="Modo siguiente">›</button>';
+  el.querySelectorAll('.arrow').forEach(b=>b.onclick=()=>stepMode(+b.dataset.d));
+  const card=el.querySelector('.mcard');
+  card.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();stepMode(-1)}else if(e.key==='ArrowRight'){e.preventDefault();stepMode(1)}});
+  let sx=null;
+  card.addEventListener('pointerdown',e=>{sx=e.clientX});
+  card.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)stepMode(dx<0?1:-1)});
+  card.addEventListener('pointercancel',()=>{sx=null});
+}
+function renderCars(dir){
+  const m=MODES[modeIdx()];
+  ['homeCar','cfgCar'].forEach(id=>{const el=$(id);if(!el)return;if(!el.firstChild)buildCar(el);
+    const card=el.querySelector('.mcard');card.style.setProperty('--mc',m.c);
+    card.querySelector('.micon').textContent=m.icon;card.querySelector('.mname').textContent=m.name;
+    card.querySelector('.mdesc').textContent=typeof m.d==='function'?m.d():m.d;
+    card.setAttribute('aria-label',`Modo ${m.name}, ${modeIdx()+1} de ${MODES.length}`);
+    card.querySelector('.mdots').innerHTML=MODES.map((_,i)=>`<i class="${i===modeIdx()?'on':''}"></i>`).join('');
+    if(dir&&!reduce){card.classList.remove('slide-l','slide-r');void card.offsetWidth;card.classList.add(dir>0?'slide-l':'slide-r')}});
+}
+function stepMode(d){
+  CFG.mode=MODES[(modeIdx()+d+MODES.length)%MODES.length].v;saveCfg();SFX.tick();
+  if(!$('cfg').hidden)renderCfg();
+  if(!$('home').hidden)renderHome();
+  renderCars(d);
+}
 function renderCfg(){
+  renderCars();
   const sg=$('sceneSeg'),fr=CFG.mode==='friends';
   sg.dataset.key=fr?'frScene':'scene';$('sceneLbl').textContent=fr?'Mapa del modo amigable':'Paisaje o dibujo';
   sg.innerHTML='<button data-v="azar"><span class="scnimg azar">?</span>Al azar</button>';

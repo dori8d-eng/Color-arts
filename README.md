@@ -4,11 +4,11 @@ Juego de colorear en el navegador. Arma el paisaje como rompecabezas y vuelve a 
 
 ## Pantallas
 
-- **Inicio**: Jugar, Biblioteca, Tienda y Configurar, con tus monedas.
+- **Inicio**: elige el modo de juego con las flechas ‹ ›, luego Jugar, Configurar, Biblioteca y Tienda, con tus monedas.
 - **Jugar**: el tablero con herramientas (pincel, plumón, cubeta, borrador, regla y pinceles especiales), paleta e inventario de mezclas.
 - **Biblioteca**: tus dibujos, animaciones y mezclas guardadas.
 - **Tienda**: paisajes y dibujos, mapas del modo amigable, pinceles, marcos y música, que se compran con monedas.
-- **Configurar**: modo de juego, sonido, música, dificultad, paisaje, pistas y más.
+- **Configurar**: modo de juego (también con flechas), sonido, música, dificultad, paisaje, pistas y más.
 
 ## Modos de juego
 
